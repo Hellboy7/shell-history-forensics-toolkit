@@ -40,12 +40,13 @@ You can run `zsh` inside iTerm2 or inside Terminal.app — same shell, different
 | `zsh` | Z Shell | Default on macOS since 2019 (Catalina) — most likely what you use |
 | `bash` | Bourne Again Shell | Was default before 2019, still very common on Linux/servers |
 | `fish` | Friendly Interactive Shell | Popular with developers, not pre-installed |
+| `pwsh` | PowerShell Core | Microsoft's cross-platform shell — not pre-installed, but supported on macOS |
 | `sh` | Bourne Shell | Very basic, used by root on macOS by default |
 | `ksh` | Korn Shell | Enterprise Unix/Linux |
 | `tcsh` | TENEX C Shell | Older BSD Unix systems |
 | `csh` | C Shell | Very old Unix systems |
 
-macOS ships all of these installed by default even if you only use `zsh`.
+macOS ships zsh, bash, sh, ksh, tcsh, and csh by default. `fish` and `pwsh` (PowerShell) must be installed separately.
 
 ---
 
@@ -89,6 +90,7 @@ Each shell saves to its own file inside the user's home folder (`~` = `/Users/yo
 | `zsh` (alternate) | `~/.zhistory` |
 | `zsh` (per session) | `~/.zsh_sessions/<UUID>.history` |
 | `fish` | `~/.config/fish/fish_history` |
+| `pwsh` (PowerShell) | `~/.local/share/powershell/PSReadLine/ConsoleHost_history.txt` |
 | `sh` | `~/.sh_history` |
 | `ksh` | `~/.ksh_history` |
 | `tcsh` | `~/.tcsh_history` |
@@ -137,7 +139,8 @@ history | grep "sudo"
 # Check which history files exist on your Mac right now
 for f in ~/.shell_history ~/.zsh_history ~/.zhistory ~/.sh_history \
           ~/.ksh_history ~/.tcsh_history ~/.history \
-          ~/.config/fish/fish_history; do
+          ~/.config/fish/fish_history \
+          ~/.local/share/powershell/PSReadLine/ConsoleHost_history.txt; do
     if [ -f "$f" ]; then
         count=$(wc -l < "$f")
         size=$(ls -lh "$f" | awk '{print $5}')

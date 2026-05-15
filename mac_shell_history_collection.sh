@@ -12,6 +12,7 @@ SHELLS=(
     "bash:.bash_history"
     "zsh:.zsh_history .zhistory"
     "fish:.config/fish/fish_history"
+    "PowerShell:.local/share/powershell/PSReadLine/ConsoleHost_history.txt"
     "sh:.sh_history"
     "ksh:.ksh_history"
     "tcsh:.tcsh_history .history"
